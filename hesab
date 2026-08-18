@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>د حقیقي لګښتونو ثبت</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #0f172a;
+            --accent: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            direction: rtl;
+            padding-bottom: 30px;
+        }
+
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 18pt;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 6px 0 0 0;
+            font-size: 10pt;
+            opacity: 0.85;
+        }
+
+        .container {
+            padding: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .stat-title {
+            font-size: 9pt;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 13pt;
+            font-weight: 800;
+        }
+
+        .stat-income { color: var(--success); }
+        .stat-expense { color: var(--danger); }
+        .stat-savings { color: var(--accent); }
+        .stat-balance { color: #0284c7; }
+
+        .form-card {
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .form-card h2 {
+            margin: 0 0 14px 0;
+            font-size: 12pt;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .form-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-group label {
+            font-size: 9pt;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .field-group input {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 11pt;
+            background: #f1f5f9;
+            color: var(--text);
+            outline: none;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .field-group input:focus {
+            border-color: var(--accent);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-add {
+            grid-column: 1 / -1;
+            margin-top: 6px;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 11pt;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(30, 58, 138, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-add:active {
+            background: var(--primary-dark);
+            transform: scale(0.99);
+        }
+
+        .table-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .table-header-bar {
+            padding: 12px 16px;
+            background: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header-bar h3 {
+            margin: 0;
+            font-size: 11pt;
+            color: var(--primary);
+        }
+
+        .btn-clear {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 8.5pt;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9pt;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 6px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .tfoot-row {
+            background-color: #e2e8f0;
+            font-weight: 700;
+        }
+
+        .tfoot-row td {
+            border-top: 2px solid #cbd5e1;
+            font-size: 9.5pt;
+        }
+
+        .val-neg { color: var(--danger); font-weight: 700; }
+        .val-pos { color: var(--success); font-weight: 700; }
+
+        .btn-del {
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-msg {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 10pt;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>د میاشتې د حقیقي لګښتونو ثبت</h1>
+    <p>ستاسو منظم سمارټ حسابي اپلیکیشن</p>
+</div>
+
+<div class="container">
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-title">ټول عاید</div>
+            <div class="stat-value stat-income" id="statIncome">0.00</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">ټول مصرف</div>
+            <div class="stat-value stat-expense" id="statExpense">0.00</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">ټوله سپما</div>
+            <div class="stat-value stat-savings" id="statSavings">0.00</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">پاتې پیسې</div>
+            <div class="stat-value stat-balance" id="statBalance">0.00</div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h2>➕ د نوي لګښت / عاید درج کول</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="inpDate">نېټه</label>
+                <input type="text" id="inpDate" placeholder="مثال: 1405-06-01">
+            </div>
+            <div class="field-group">
+                <label for="inpIncome">د ورځې عاید</label>
+                <input type="number" id="inpIncome" value="500" step="any">
+            </div>
+            <div class="field-group">
+                <label for="inpHome">کورنی لګښت (ثابت)</label>
+                <input type="number" id="inpHome" value="266.66" step="any">
+            </div>
+            <div class="field-group">
+                <label for="inpSavings">سپما (ثابته)</label>
+                <input type="number" id="inpSavings" value="100" step="any">
+            </div>
+            <div class="field-group">
+                <label for="inpFood">خوراک (اختیاري)</label>
+                <input type="number" id="inpFood" value="0" step="any">
+            </div>
+            <div class="field-group">
+                <label for="inpTransport">ترانسپورت (اختیاري)</label>
+                <input type="number" id="inpTransport" value="0" step="any">
+            </div>
+            <div class="field-group">
+                <label for="inpOther">نور لګښتونه (اختیاري)</label>
+                <input type="number" id="inpOther" value="0" step="any">
+            </div>
+            <button class="btn-add" onclick="addDailyRecord()">ثبت کړئ</button>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-header-bar">
+            <h3>📋 درج شوي ریکارډونه</h3>
+            <button class="btn-clear" onclick="clearAllData()">پاکول</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نېټه</th>
+                        <th>عاید</th>
+                        <th>کورنی</th>
+                        <th>سپما</th>
+                        <th>خوراک</th>
+                        <th>ترانسپورت</th>
+                        <th>نور</th>
+                        <th>ټول مصرف</th>
+                        <th>پاتې پیسې</th>
+                        <th>عملیه</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsTbody">
+                </tbody>
+                <tfoot>
+                    <tr class="tfoot-row">
+                        <td>ټول (Total)</td>
+                        <td id="totInc">0.00</td>
+                        <td id="totHome">0.00</td>
+                        <td id="totSav">0.00</td>
+                        <td id="totFood">0.00</td>
+                        <td id="totTrans">0.00</td>
+                        <td id="totOth">0.00</td>
+                        <td id="totExp">0.00</td>
+                        <td id="totRem">0.00</td>
+                        <td>-</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let records = [];
+
+    function loadRecords() {
+        try {
+            const saved = localStorage.getItem('my_expense_records_v5');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+        } catch (e) {
+            console.error('Storage access restriction:', e);
+        }
+        return [];
+    }
+
+    records = loadRecords();
+
+    function saveRecords() {
+        try {
+            localStorage.setItem('my_expense_records_v5', JSON.stringify(records));
+        } catch (e) {
+            alert('ستاسو براوزر د ځايي ډېټا ثبتولو ته اجازه نه ورکوي. مهرباني وکړئ دا فایل د نټ له لارې پرانیزئ.');
+        }
+    }
+
+    function formatNum(num) {
+        return (Math.round(num * 100) / 100).toFixed(2);
+    }
+
+    function renderApp() {
+        const tbody = document.getElementById('recordsTbody');
+        tbody.innerHTML = '';
+
+        let sumInc = 0, sumHome = 0, sumFood = 0, sumTrans = 0, sumOth = 0, sumSav = 0, sumExp = 0, sumRem = 0;
+
+        if (records.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="10" class="empty-msg">هیڅ ریکارډ نشته. پورته بکس کې نوی لګښت ثبت کړئ.</td></tr>';
+        } else {
+            records.forEach((rec, index) => {
+                let exp = (rec.home || 0) + (rec.food || 0) + (rec.transport || 0) + (rec.other || 0) + (rec.savings || 0);
+                let rem = (rec.income || 0) - exp;
+
+                sumInc += (rec.income || 0);
+                sumHome += (rec.home || 0);
+                sumFood += (rec.food || 0);
+                sumTrans += (rec.transport || 0);
+                sumOth += (rec.other || 0);
+                sumSav += (rec.savings || 0);
+                sumExp += exp;
+                sumRem += rem;
+
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${rec.date}</b></td>
+                    <td>${formatNum(rec.income)}</td>
+                    <td>${formatNum(rec.home)}</td>
+                    <td>${formatNum(rec.savings)}</td>
+                    <td>${formatNum(rec.food)}</td>
+                    <td>${formatNum(rec.transport)}</td>
+                    <td>${formatNum(rec.other)}</td>
+                    <td>${formatNum(exp)}</td>
+                    <td class="${rem < 0 ? 'val-neg' : 'val-pos'}">${formatNum(rem)}</td>
+                    <td><button class="btn-del" onclick="deleteRecord(${index})" title="حذف">✕</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('totInc').innerText = formatNum(sumInc);
+        document.getElementById('totHome').innerText = formatNum(sumHome);
+        document.getElementById('totSav').innerText = formatNum(sumSav);
+        document.getElementById('totFood').innerText = formatNum(sumFood);
+        document.getElementById('totTrans').innerText = formatNum(sumTrans);
+        document.getElementById('totOth').innerText = formatNum(sumOth);
+        document.getElementById('totExp').innerText = formatNum(sumExp);
+        document.getElementById('totRem').innerText = formatNum(sumRem);
+
+        document.getElementById('statIncome').innerText = formatNum(sumInc);
+        document.getElementById('statExpense').innerText = formatNum(sumExp);
+        document.getElementById('statSavings').innerText = formatNum(sumSav);
+        document.getElementById('statBalance').innerText = formatNum(sumRem);
+    }
+
+    function addDailyRecord() {
+        const dateVal = document.getElementById('inpDate').value.trim();
+        if (!dateVal) {
+            alert('مهرباني وکړئ نېټه داخل کړئ!');
+            return;
+        }
+
+        const newRec = {
+            date: dateVal,
+            income: parseFloat(document.getElementById('inpIncome').value) || 0,
+            home: parseFloat(document.getElementById('inpHome').value) || 0,
+            savings: parseFloat(document.getElementById('inpSavings').value) || 0,
+            food: parseFloat(document.getElementById('inpFood').value) || 0,
+            transport: parseFloat(document.getElementById('inpTransport').value) || 0,
+            other: parseFloat(document.getElementById('inpOther').value) || 0
+        };
+
+        records.push(newRec);
+        saveRecords();
+        renderApp();
+
+        document.getElementById('inpHome').value = '266.66';
+        document.getElementById('inpSavings').value = '100';
+        document.getElementById('inpFood').value = '0';
+        document.getElementById('inpTransport').value = '0';
+        document.getElementById('inpOther').value = '0';
+        
+        try {
+            let parts = dateVal.split('-');
+            if (parts.length === 3) {
+                let day = parseInt(parts[2]) + 1;
+                let dayStr = day < 10 ? '0' + day : '' + day;
+                document.getElementById('inpDate').value = `${parts[0]}-${parts[1]}-${dayStr}`;
+            }
+        } catch(e) {}
+    }
+
+    function deleteRecord(index) {
+        if (confirm('ایا ډاډمن یاست چې دا ریکارډ حذف کړئ؟')) {
+            records.splice(index, 1);
+            saveRecords();
+            renderApp();
+        }
+    }
+
+    function clearAllData() {
+        if (confirm('ایا واقعاً غواړئ ټول ریکارډونه پاک کړئ؟')) {
+            records = [];
+            saveRecords();
+            renderApp();
+        }
+    }
+
+    document.getElementById('inpDate').value = '1405-06-26';
+    renderApp();
+</script>
+
+</body>
+</html> 
